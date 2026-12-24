@@ -1,0 +1,5 @@
+*.exe
+*.log
+*.bak
+*.before-*
+.env

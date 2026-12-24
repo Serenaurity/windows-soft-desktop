@@ -1,0 +1,231 @@
+<!--
+    Name: Mocha Desktop
+    IsDark: True
+    HasBlur: False
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:m="clr-namespace:iNKORE.UI.WPF.Modern.Markup;assembly=iNKORE.UI.WPF.Modern"
+    xmlns:system="clr-namespace:System;assembly=mscorlib"
+    xmlns:cc="clr-namespace:Flow.Launcher.Resources.Controls;assembly=Flow.Launcher">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/Themes/Base.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+    <system:Boolean x:Key="ThemeBlurEnabled">False</system:Boolean>
+    <Style
+        x:Key="ItemGlyph"
+        BasedOn="{StaticResource BaseGlyphStyle}"
+        TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#AE95C7" />
+    </Style>
+    <Style
+        x:Key="QueryBoxStyle"
+        BasedOn="{StaticResource BaseQueryBoxStyle}"
+        TargetType="{x:Type TextBox}">
+        <Setter Property="Padding" Value="0 0 50 0" />
+        <Setter Property="Foreground" Value="#CDD6F4" /><Setter Property="CaretBrush" Value="#CBA6F7" /><Setter Property="SelectionBrush" Value="#AE95C7" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="Height" Value="38" />
+    </Style>
+
+    <Style
+        x:Key="QuerySuggestionBoxStyle"
+        BasedOn="{StaticResource BaseQuerySuggestionBoxStyle}"
+        TargetType="{x:Type TextBox}">
+        <Setter Property="Padding" Value="0 0 50 0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Height" Value="38" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="Foreground" Value="#6C7086" />
+    </Style>
+
+    <Style
+        x:Key="WindowBorderStyle"
+        BasedOn="{StaticResource BaseWindowBorderStyle}"
+        TargetType="{x:Type Border}">
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush"><Setter.Value><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Offset="0" Color="#CCAE95C7" /><GradientStop Offset="0.45" Color="#45475A" /><GradientStop Offset="1" Color="#80AE95C7" /></LinearGradientBrush></Setter.Value></Setter>
+        <Setter Property="Background"><Setter.Value><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Offset="0" Color="#FA1E1B2B" /><GradientStop Offset="1" Color="#FA11111B" /></LinearGradientBrush></Setter.Value></Setter>
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="UseLayoutRounding" Value="True" />
+    </Style>
+    <Style
+        x:Key="WindowStyle"
+        BasedOn="{StaticResource BaseWindowStyle}"
+        TargetType="{x:Type Window}" />
+    <Style
+        x:Key="PendingLineStyle"
+        BasedOn="{StaticResource BasePendingLineStyle}"
+        TargetType="{x:Type Line}" />
+
+    <!--  Item Style  -->
+    <Style
+        x:Key="ItemTitleStyle"
+        BasedOn="{StaticResource BaseItemTitleStyle}"
+        TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#CDD6F4" />
+    </Style>
+    <Style
+        x:Key="ItemSubTitleStyle"
+        BasedOn="{StaticResource BaseItemSubTitleStyle}"
+        TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#A6ADC8" />
+    </Style>
+    <Style
+        x:Key="SeparatorStyle"
+        BasedOn="{StaticResource BaseSeparatorStyle}"
+        TargetType="{x:Type Rectangle}">
+        <Setter Property="Fill" Value="#313244" />
+        <Setter Property="Height" Value="1" />
+        <Setter Property="Margin" Value="0 0 0 8" />
+    </Style>
+    <Style x:Key="HighlightStyle" />
+    <Style
+        x:Key="ItemTitleSelectedStyle"
+        BasedOn="{StaticResource BaseItemTitleSelectedStyle}"
+        TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#FFFFFF" />
+    </Style>
+    <Style
+        x:Key="ItemSubTitleSelectedStyle"
+        BasedOn="{StaticResource BaseItemSubTitleSelectedStyle}"
+        TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#BAC2DE" />
+    </Style>
+    <LinearGradientBrush x:Key="ItemSelectedBackgroundColor" StartPoint="0,0" EndPoint="1,0"><GradientStop Offset="0" Color="#4DAE95C7" /><GradientStop Offset="1" Color="#14AE95C7" /></LinearGradientBrush>
+    <Style x:Key="BulletStyle" BasedOn="{StaticResource BaseBulletStyle}" TargetType="{x:Type Border}"><Setter Property="Width" Value="4" /><Setter Property="Height" Value="18" /><Setter Property="Background" Value="Transparent" /></Style>
+    <Style x:Key="ItemBulletSelectedStyle" BasedOn="{StaticResource BaseBulletStyle}" TargetType="{x:Type Border}"><Setter Property="Width" Value="4" /><Setter Property="Height" Value="18" /><Setter Property="CornerRadius" Value="2" /><Setter Property="Background" Value="#CBA6F7" /></Style>
+
+    <!--  button style in the middle of the scrollbar  -->
+    <Style
+        x:Key="ThumbStyle"
+        BasedOn="{StaticResource BaseThumbStyle}"
+        TargetType="{x:Type Thumb}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Thumb}">
+                    <Border
+                        Background="#585B70"
+                        BorderBrush="Transparent"
+                        BorderThickness="0"
+                        CornerRadius="2"
+                        DockPanel.Dock="Right" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style
+        x:Key="ScrollBarStyle"
+        BasedOn="{StaticResource BaseScrollBarStyle}"
+        TargetType="{x:Type ScrollBar}" />
+    <Style
+        x:Key="SearchIconStyle"
+        BasedOn="{StaticResource BaseSearchIconStyle}"
+        TargetType="{x:Type Path}">
+        <Setter Property="Fill" Value="#AE95C7" />
+        <Setter Property="Width" Value="24" />
+        <Setter Property="Height" Value="24" />
+    </Style>
+    <Style x:Key="SearchIconPosition" TargetType="{x:Type Canvas}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Width" Value="32" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Margin" Value="0 8 8 0" />
+        <Setter Property="HorizontalAlignment" Value="Right" />
+    </Style>
+
+    <Style x:Key="ItemHotkeyStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="#AE95C7" />
+    </Style>
+    <Style x:Key="ItemHotkeySelectedStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="#CBA6F7" />
+    </Style>
+    <Style x:Key="ItemGlyphSelectedStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#CBA6F7" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Width" Value="25" />
+        <Setter Property="Height" Value="25" />
+        <Setter Property="FontSize" Value="25" />
+    </Style>
+    <CornerRadius x:Key="ItemRadius">10</CornerRadius>
+    <Thickness x:Key="ItemMargin">10 0 10 0</Thickness>
+    <Thickness x:Key="ResultMargin">0 0 0 10</Thickness>
+    <Style
+        x:Key="ClockPanel"
+        BasedOn="{StaticResource ClockPanel}"
+        TargetType="{x:Type StackPanel}">
+        <Setter Property="Margin" Value="0 0 54 0" />
+    </Style>
+    <Style
+        x:Key="ClockBox"
+        BasedOn="{StaticResource BaseClockBox}"
+        TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#A6ADC8" /><Setter Property="FontFamily" Value="JetBrainsMono NFP" /><Setter Property="FontSize" Value="14" />
+    </Style>
+    <Style
+        x:Key="DateBox"
+        BasedOn="{StaticResource BaseDateBox}"
+        TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#A6ADC8" />
+    </Style>
+    <Style
+        x:Key="PreviewBorderStyle"
+        BasedOn="{StaticResource BasePreviewBorderStyle}"
+        TargetType="{x:Type Border}">
+        <Setter Property="BorderBrush" Value="#313244" />
+    </Style>
+    <Style
+        x:Key="PreviewItemTitleStyle"
+        BasedOn="{StaticResource BasePreviewItemTitleStyle}"
+        TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#CDD6F4" />
+    </Style>
+    <Style
+        x:Key="PreviewItemSubTitleStyle"
+        BasedOn="{StaticResource BasePreviewItemSubTitleStyle}"
+        TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#A6ADC8" />
+    </Style>
+    <Style
+        x:Key="PreviewGlyph"
+        BasedOn="{StaticResource BasePreviewGlyph}"
+        TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#AE95C7" />
+    </Style>
+    <Style x:Key="ImageIconStyle" TargetType="{x:Type Image}"><Setter Property="Width" Value="24" /><Setter Property="Height" Value="24" /></Style>
+    <!--  Action bar under the results: shows the shortcuts for the selected app or file  -->
+    <Style x:Key="BaseListboxStyle" TargetType="{x:Type ListBox}">
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="Margin" Value="{DynamicResource ResultMargin}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBox">
+                    <DockPanel>
+                        <Border x:Name="ActionBar" DockPanel.Dock="Bottom" Height="38" Margin="10 6 10 0" Padding="14 6 14 0" BorderBrush="#313244" BorderThickness="0 1 0 0" IsHitTestVisible="False" Visibility="Collapsed">
+                            <DockPanel LastChildFill="False"><TextBlock DockPanel.Dock="Right" Margin="0" VerticalAlignment="Center" FontFamily="JetBrainsMono NFP" FontSize="11"><Run Foreground="#AE95C7" Text="&#x2192;" /><Run Foreground="#7F849C" Text=" More" /></TextBlock><StackPanel DockPanel.Dock="Left" Orientation="Horizontal"><TextBlock Margin="0 0 22 0" VerticalAlignment="Center" FontFamily="JetBrainsMono NFP" FontSize="11"><Run Foreground="#AE95C7" Text="Enter" /><Run Foreground="#7F849C" Text=" Open" /></TextBlock><TextBlock Margin="0 0 22 0" VerticalAlignment="Center" FontFamily="JetBrainsMono NFP" FontSize="11"><Run Foreground="#AE95C7" Text="Ctrl Enter" /><Run Foreground="#7F849C" Text=" Folder" /></TextBlock><TextBlock Margin="0" VerticalAlignment="Center" FontFamily="JetBrainsMono NFP" FontSize="11"><Run Foreground="#AE95C7" Text="Ctrl Shift Enter" /><Run Foreground="#7F849C" Text=" Admin" /></TextBlock></StackPanel></DockPanel>
+                        </Border>
+                        <cc:CustomScrollViewerEx x:Name="ListBoxScrollViewer" Focusable="False" Template="{DynamicResource ScrollViewerControlTemplate}">
+                            <VirtualizingStackPanel IsItemsHost="True" />
+                        </cc:CustomScrollViewerEx>
+                    </DockPanel>
+                    <ControlTemplate.Triggers>
+                        <MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=Name}" Value="ResultListBox" /><Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedItem.Result.PluginID}" Value="791FC278BA414111B8D1886DFE447410" /></MultiDataTrigger.Conditions><Setter TargetName="ActionBar" Property="Visibility" Value="Visible" /></MultiDataTrigger>
+                        <MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=Name}" Value="ResultListBox" /><Condition Binding="{Binding RelativeSource={RelativeSource Self}, Path=SelectedItem.Result.PluginID}" Value="572be03c74c642baae319fc283e561a8" /></MultiDataTrigger.Conditions><Setter TargetName="ActionBar" Property="Visibility" Value="Visible" /></MultiDataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Items.Count}" Value="0"><Setter Property="Margin" Value="0" /></DataTrigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>
