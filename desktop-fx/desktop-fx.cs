@@ -452,7 +452,8 @@ sealed class Overlay : NativeWindow, IDisposable {
       SetWindowPos(Handle, new IntPtr(-1), 0, 0, 0, 0, F); SetWindowPos(Handle, new IntPtr(-2), 0, 0, 0, 0, F);
       under = GetShellWindow(); return;
     }
-    if ((GetWindowLong(h, -20) & 0x8) != 0 || Array.IndexOf(ShellClasses, n) >= 0) return;
+    // Click-through windows count too: YASB puts an invisible full-screen one in focus while it changes the wallpaper.
+    if ((GetWindowLong(h, -20) & 0x28) != 0 || Array.IndexOf(ShellClasses, n) >= 0) return;
     while ((o = GetWindow(h, 4)) != IntPtr.Zero && IsWindowVisible(o)) h = o; // a dialog: go below its main window too
     IntPtr above = Handle;
     do above = GetWindow(above, 3); while (above != IntPtr.Zero && !IsWindowVisible(above));
