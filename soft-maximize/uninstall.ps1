@@ -10,7 +10,8 @@ if (Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue) {
 $exe = Join-Path $InstallDir 'soft-maximize.exe'
 if (Test-Path -LiteralPath $exe) {
     $exe = (Resolve-Path -LiteralPath $exe).ProviderPath
-    $running = @(Get-Process -Name soft-maximize -ErrorAction SilentlyContinue | Where-Object Path -eq $exe)
+    # Oldest first: that is the guard, which would otherwise start the program again.
+    $running = @(Get-Process -Name soft-maximize -ErrorAction SilentlyContinue | Where-Object Path -eq $exe | Sort-Object StartTime)
     foreach ($p in $running) { Stop-Process -Id $p.Id -Force; $p.WaitForExit(5000) | Out-Null }
     if ($running) { Start-Process -FilePath $exe -ArgumentList 'undim' -Wait }
     Remove-Item -LiteralPath $exe

@@ -13,7 +13,8 @@ New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
 $exe = Join-Path (Resolve-Path -LiteralPath $InstallDir).ProviderPath 'soft-maximize.exe'
 
 # Only a copy started from this folder is stopped, so the file can be replaced.
-Get-Process -Name soft-maximize -ErrorAction SilentlyContinue | Where-Object Path -eq $exe | ForEach-Object {
+# Oldest first: that is the guard, which would otherwise start the program again.
+Get-Process -Name soft-maximize -ErrorAction SilentlyContinue | Where-Object Path -eq $exe | Sort-Object StartTime | ForEach-Object {
     Stop-Process -Id $_.Id -Force
     $_.WaitForExit(5000) | Out-Null
 }
@@ -21,7 +22,7 @@ Get-Process -Name soft-maximize -ErrorAction SilentlyContinue | Where-Object Pat
 if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
 
 $user = [Security.Principal.WindowsIdentity]::GetCurrent().Name
-$action = if ($NoDim) { New-ScheduledTaskAction -Execute $exe -Argument 'nodim' } else { New-ScheduledTaskAction -Execute $exe }
+$action = New-ScheduledTaskAction -Execute $exe -Argument $(if ($NoDim) { 'guard nodim' } else { 'guard' })
 $trigger = New-ScheduledTaskTrigger -AtLogOn -User $user
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
 Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger -Settings $settings -Force | Out-Null

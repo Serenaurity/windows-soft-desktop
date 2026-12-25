@@ -1,6 +1,6 @@
 # Third-party material
 
-The MIT license in `LICENSE` covers `soft-maximize/` and our own changes. It does not replace the licenses below.
+The MIT license in `LICENSE` covers `soft-maximize/`, `desktop-fx/` and our own changes. It does not replace the licenses below.
 None of the programs themselves are included in this repository.
 
 | File | Based on | License |

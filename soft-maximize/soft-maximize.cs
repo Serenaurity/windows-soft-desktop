@@ -1,9 +1,11 @@
 // soft-maximize: turns a real maximize into "almost full screen" (gap on each side),
 // so Windows 11 keeps rounded corners. Maximizing again restores the previous size.
 //   soft-maximize.exe                 run in background and watch every window
+//   soft-maximize.exe guard [nodim]   same, and start it again within a second if it crashes (used at logon)
 //   soft-maximize.exe toggle [hwnd]   toggle one window (default: foreground) and exit
 //   soft-maximize.exe nodim           same as the first, without fading unfocused windows
 //   soft-maximize.exe undim           make every faded window solid again and exit
+//   soft-maximize.exe off             stop the background copy and make every window solid again
 // Snapped (side by side) windows get the same treatment: same place, small gap, round corners.
 // It also fades unfocused windows, because komorebi only does that for tiled ones.
 // Build: see build.ps1
@@ -253,6 +255,37 @@ static class SoftMaximize {
     }
   }
 
+  [DllImport("kernel32.dll")] static extern uint GetCurrentThreadId();
+  [DllImport("user32.dll")] static extern bool PostThreadMessage(uint tid, uint msg, IntPtr w, IntPtr l);
+  const string MutexName = "Local\\SoftMaximizeWatcher", StopName = "Local\\SoftMaximizeStop";
+
+  // Exit code 0 means "off" or "already running"; anything else is a crash. Gives up after 3 quick ones.
+  static int Guard(string rest) {
+    for (int quick = 0; quick < 3; ) {
+      int start = Environment.TickCount;
+      System.Diagnostics.ProcessStartInfo i = new System.Diagnostics.ProcessStartInfo(Application.ExecutablePath, rest);
+      i.UseShellExecute = false;
+      using (System.Diagnostics.Process p = System.Diagnostics.Process.Start(i)) { p.WaitForExit(); if (p.ExitCode == 0) return 0; }
+      quick = unchecked(Environment.TickCount - start) < 60000 ? quick + 1 : 0;
+      Thread.Sleep(500);
+    }
+    return 1;
+  }
+
+  static int Off() {
+    bool gone;
+    using (Mutex m = new Mutex(false, MutexName)) {
+      try {
+        gone = m.WaitOne(0);
+        if (!gone) {
+          using (EventWaitHandle stop = new EventWaitHandle(false, EventResetMode.AutoReset, StopName)) { stop.Set(); gone = m.WaitOne(4000); }
+        }
+      } catch (AbandonedMutexException) { gone = true; }
+      if (gone) { Undim(); m.ReleaseMutex(); } // also cleans up after a copy that crashed
+    }
+    return gone ? 0 : 1;
+  }
+
   [STAThread] static int Main(string[] args) {
     SetProcessDpiAwarenessContext(new IntPtr(-4));
     if (args.Length > 0 && args[0] == "toggle") {
@@ -261,9 +294,16 @@ static class SoftMaximize {
       return Toggle(n != 0 ? new IntPtr(n) : GetForegroundWindow()) ? 0 : 1;
     }
     if (args.Length > 0 && args[0] == "undim") { Undim(); return 0; }
+    if (args.Length > 0 && args[0] == "off") return Off();
+    if (args.Length > 0 && args[0] == "guard") return Guard(args.Length > 1 ? args[1] : "");
+    Application.SetUnhandledExceptionMode(UnhandledExceptionMode.ThrowException); // crash instead of showing a dialog
     bool first;
-    using (Mutex m = new Mutex(true, "Local\\SoftMaximizeWatcher", out first)) {
+    using (EventWaitHandle stop = new EventWaitHandle(false, EventResetMode.AutoReset, StopName))
+    using (Mutex m = new Mutex(true, MutexName, out first)) {
       if (!first) return 0;
+      stop.Reset();
+      uint tid = GetCurrentThreadId();
+      ThreadPool.RegisterWaitForSingleObject(stop, delegate { PostThreadMessage(tid, 0x12, IntPtr.Zero, IntPtr.Zero); }, null, -1, true); // WM_QUIT
       timer = new System.Windows.Forms.Timer(); timer.Interval = 30; timer.Tick += OnTick;
       snapTimer = new System.Windows.Forms.Timer(); snapTimer.Interval = 80; snapTimer.Tick += OnSnapTick;
       callback = OnEvent;
@@ -277,6 +317,8 @@ static class SoftMaximize {
         ApplyFocus();
       } else Undim();
       Application.Run();
+      if (fadeTimer != null) { fadeTimer.Stop(); recheck.Stop(); }
+      Undim();
       GC.KeepAlive(focusCallback);
       GC.KeepAlive(callback);
     }

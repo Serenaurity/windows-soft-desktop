@@ -4,9 +4,9 @@
 
 Rounded corners that stay round on Windows 11, plus the desktop configuration they were made for.
 
-Windows 11 squares off a window's corners when you maximize or snap it. **soft-maximize** is a small background program that puts the window in the same place with a 6 px gap instead, so the corners stay round. It also fades the windows you are not using.
+Windows 11 squares off a window's corners when you maximize or snap it. **soft-maximize** is a small background program that puts the window in the same place with a 6 px gap instead, so the corners stay round. It also fades the windows you are not using. **desktop-fx** adds small falling effects, such as snow, behind the window you are working in.
 
-> **Experimental.** Tested on one Windows 11 PC, mostly with test windows. Full-screen video and many everyday apps have not been checked yet.
+> **Experimental.** Tested on one Windows 11 PC, mostly with test windows. Full-screen video, games, multiple monitors and many everyday apps have not been checked yet.
 
 ## soft-maximize
 
@@ -37,8 +37,10 @@ powershell -ExecutionPolicy Bypass -File .\soft-maximize\uninstall.ps1
 |---|---|
 | `soft-maximize.exe` | Watch all windows in the background |
 | `soft-maximize.exe nodim` | The same, without fading |
+| `soft-maximize.exe guard` | Watch, and start again within a second or so after a crash. Used at logon, add `nodim` for no fading |
 | `soft-maximize.exe toggle` | Toggle the current window once |
 | `soft-maximize.exe undim` | Make faded windows solid again |
+| `soft-maximize.exe off` | Stop, and make faded windows solid again |
 
 To change the gap or the fade, edit `GAP` or `DIM` in `soft-maximize.cs` and install again.
 
@@ -47,6 +49,38 @@ To change the gap or the fade, edit `GAP` or `DIM` in `soft-maximize.cs` and ins
 - A normal process cannot change windows that run as administrator, so those are left alone.
 - Windows without a resizable frame, such as many games, are skipped.
 - A window that is no longer snapped does not resize together with its neighbour.
+
+## desktop-fx
+
+Six small effects: `snow`, `sakura`, `rain`, `firefly`, `lantern` (Thai sky lanterns) and `star` (with a shooting star now and then).
+
+- They fall behind the focused window and in front of the others. Clicks pass through.
+- Drawing stops while the focused window covers the screen. In between, it used about 1% of a Ryzen 5 5600H and 45 MB of memory. GPU load has not been measured.
+- They hide for full-screen windows. They are also written to hide while the PC is locked and to halve the frame rate on battery, but those two have not been tested.
+- They do show up in screenshots and screen sharing.
+
+### Install
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\desktop-fx\install.ps1 -Effect snow
+```
+
+It builds the program into `%LOCALAPPDATA%\desktop-fx` and adds a scheduled task named `DesktopFx` that starts the last used effect at logon. Add `-NoLogon` to skip the task. To remove everything, run `desktop-fx\uninstall.ps1` the same way.
+
+### Use
+
+Add this line to your PowerShell profile for a short command:
+
+```powershell
+function fx { & "$env:LOCALAPPDATA\desktop-fx\desktop-fx.exe" @args }
+```
+
+| Command | What it does |
+|---|---|
+| `fx sakura` | Start an effect, replacing the running one |
+| `fx snow amount=2 speed=0.5 size=1.5 opacity=0.6` | The same with options, 1 is normal |
+| `fx last` | Start the last used effect again |
+| `fx off` | Fade out and stop |
 
 ## Desktop configuration
 
@@ -72,4 +106,4 @@ This desktop also runs [Buttery Taskbar](https://github.com/CrypticButter/Butter
 
 ## License
 
-`soft-maximize` is MIT. The configuration files build on other projects and the komorebi files are not MIT, see [THIRD-PARTY.md](THIRD-PARTY.md).
+`soft-maximize` and `desktop-fx` are MIT. The configuration files build on other projects and the komorebi files are not MIT, see [THIRD-PARTY.md](THIRD-PARTY.md).
