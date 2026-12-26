@@ -6,6 +6,10 @@ Rounded corners that stay round on Windows 11, plus the desktop configuration th
 
 Windows 11 squares off a window's corners when you maximize or snap it. **soft-maximize** is a small background program that puts the window in the same place with a 6 px gap instead, so the corners stay round. It also fades the windows you are not using. **desktop-fx** adds small falling effects, such as snow, behind the window you are working in.
 
+[![Desktop demo: round corners, faded windows and falling effects](media/showcase.webp)](media/showcase.mp4)
+
+[Watch it in 1080p](media/showcase.mp4) (29 seconds, no sound)
+
 > **Experimental.** Tested on one Windows 11 PC, mostly with test windows. Full-screen video, games, multiple monitors and many everyday apps have not been checked yet.
 
 ## soft-maximize
