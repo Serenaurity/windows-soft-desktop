@@ -59,7 +59,7 @@ To change the gap or the fade, edit `GAP` or `DIM` in `soft-maximize.cs` and ins
 Six small effects: `snow`, `sakura`, `rain`, `firefly`, `lantern` (Thai sky lanterns) and `star` (with a shooting star now and then).
 
 - They fall behind the focused window and in front of the others. Clicks pass through.
-- Drawing stops while the focused window covers the screen. In between, it used about 1% of a Ryzen 5 5600H and 45 MB of memory. GPU load has not been measured.
+- Drawing stops while the focused window covers the screen. In between, it used about 1% of a Ryzen 5 5600H. For memory, see [Memory use](#memory-use). GPU load has not been measured.
 - They hide for full-screen windows. They are also written to hide while the PC is locked and to halve the frame rate on battery, but those two have not been tested.
 - They do show up in screenshots and screen sharing.
 
@@ -93,20 +93,38 @@ Back up your own files before copying these over them.
 | File | Copy to | Made for |
 |---|---|---|
 | `config/yasb/*` | `%USERPROFILE%\.config\yasb\` | [YASB](https://github.com/amnweb/yasb) 2.1.0 |
-| `config/komorebi/komorebi.json` | `%USERPROFILE%\` | [komorebi](https://github.com/LGUG2Z/komorebi) 0.1.41 |
-| `config/komorebi/whkdrc` | `%USERPROFILE%\.config\` | [whkd](https://github.com/LGUG2Z/whkd) 0.2.10 |
+| `config/komorebi/komorebi.json` | `%USERPROFILE%\` | [komorebi](https://github.com/LGUG2Z/komorebi) 0.1.41, optional |
+| `config/komorebi/whkdrc` | `%USERPROFILE%\.config\` | [whkd](https://github.com/LGUG2Z/whkd) 0.2.10, optional |
 | `config/flow-launcher/Mocha Desktop.xaml` | `%APPDATA%\FlowLauncher\Themes\` | [Flow Launcher](https://github.com/Flow-Launcher/Flow.Launcher) 2.1.4 |
 
 After copying:
 
 1. Install the JetBrainsMono Nerd Font. The bar and the Flow theme use `JetBrainsMono NFP`.
-2. Run `komorebic fetch-asc` to download the `applications.json` that `komorebi.json` points to.
+2. Only if you use komorebi: run `komorebic fetch-asc` to download the `applications.json` that `komorebi.json` points to.
 3. For the weather widget, get a free key from [weatherapi.com](https://www.weatherapi.com/), store it in the `YASB_WEATHER_API_KEY` environment variable, and change `location` in `config.yaml`.
 4. In `config.yaml`, change the wallpaper folder, the disk letters and the Zen Browser button if yours differ.
 
-komorebi is set to let every new window float, so it adds borders, workspaces and shortcuts without tiling anything. `Alt+Shift+F` toggles soft-maximize and needs it installed.
+**komorebi is optional**, and this desktop no longer uses it. Round corners, gaps, fading and the falling effects do not need it. If you add it, it is set to let every new window float, so you get coloured borders, workspaces and shortcuts without tiling. Without it, the bar hides the workspace buttons.
+
+In `whkdrc`, `Alt+Shift+F` toggles soft-maximize and needs it installed. Nearly all the other shortcuts need komorebi, so remove them if you only use whkd.
 
 This desktop also runs [Buttery Taskbar](https://github.com/CrypticButter/ButteryTaskbar) with its default settings. That project is archived.
+
+### Memory use
+
+| Program | In RAM | Reserved |
+|---|---:|---:|
+| Flow Launcher | 70 MB | 162 MB |
+| YASB | 27 MB | 108 MB |
+| desktop-fx | 15 MB | 35 MB |
+| Buttery Taskbar | 6 MB | 34 MB |
+| soft-maximize | 3 MB | 45 MB |
+| whkd | under 1 MB | 2 MB |
+| **Total** | **122 MB** | **386 MB** |
+
+- Measured once on 2026-12-26 on a PC with 16 GB of RAM, after the programs had been open for several hours. It is the average of 10 readings over about 20 seconds.
+- "In RAM" is each program's private working set. Windows shrinks it for idle programs, so expect more right after logon. "Reserved" is all the memory a program has asked for, including parts Windows has compressed or moved to disk.
+- komorebi is optional and was not running, so it is not in the table or the total. soft-maximize is two processes (`guard` and the watcher), and desktop-fx was showing `rain`.
 
 ## License
 
